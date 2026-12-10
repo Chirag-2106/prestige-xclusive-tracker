@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Promotional Exchange - Prestige Xclusive</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <style>
+        .exchange-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 24px;
+        }
+        .exchange-card {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+        }
+        .exchange-card h2 {
+            font-size: 15px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .form-group { margin-bottom: 14px; }
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 4px;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 14px;
+            outline: none;
+        }
+        .btn-submit {
+            width: 100%;
+            background: var(--accent-green);
+            color: #ffffff;
+            border: none;
+            padding: 12px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+        .btn-submit:hover { background: #059669; }
+        .voucher-badge {
+            background: #f1f5f9;
+            color: #0f172a;
+            padding: 4px 8px;
+            border-radius: 5px;
+            font-family: monospace;
+            font-weight: 700;
+            border: 1px solid #cbd5e1;
+        }
+        .status-badge {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            display: inline-block;
+        }
+        .status-Issued { background: #dcfce7; color: #15803d; }
+        .status-Redeemed { background: #f1f5f9; color: #64748b; }
+    </style>
+</head>
+<body>
+    <div class="layout-container">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-logo-wrapper">
+                    <img src="assets/images/logo.png" alt="Prestige Xclusive Logo" class="brand-logo">
+                </div>
+                <div class="brand-text">
+                    <p>SHOWROOM TRACKER</p>
+                </div>
+            </div>
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item"><i class="fa-solid fa-table-cells-large"></i> Dashboard</a>
+                <a href="customers.html" class="nav-item"><i class="fa-solid fa-user-group"></i> Customer Profiles</a>
+                <a href="billing.html" class="nav-item"><i class="fa-solid fa-receipt"></i> Transactions & Billing</a>
+                <a href="warranty.html" class="nav-item"><i class="fa-solid fa-shield-halved"></i> Warranty Tracking</a>
+                <a href="exchange.html" class="nav-item active"><i class="fa-solid fa-arrows-rotate"></i> Promotional Exchange</a>
+                <a href="service.html" class="nav-item"><i class="fa-solid fa-screwdriver-wrench"></i> Service Requests</a>
+                <a href="settings.html" class="nav-item"><i class="fa-solid fa-gear"></i> Settings</a>
+<a href="admin.html" class="nav-item"><i class="fa-solid fa-user-shield"></i> Admin</a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-header">
+                <div class="dashboard-title">
+                    <h1>PRESTIGE EXCHANGE MELA & TRADE-IN VALUATION</h1>
+                </div>
+                <div class="user-profile">
+                    <div class="avatar"><i class="fa-solid fa-user-tie"></i></div>
+                    <div class="user-meta">
+                        <span class="user-name">Staff</span>
+                        <a href="#" class="logout-link">Log out</a>
+                    </div>
+                </div>
+            </header>
+
+            <div class="exchange-grid">
+                <div class="exchange-card">
+                    <h2><i class="fa-solid fa-calculator"></i> Evaluate Old Cookware / Appliance</h2>
+                    <form id="exchange-form">
+                        <div class="form-group">
+                            <label>Customer Phone Number *</label>
+                            <input type="tel" id="exch-phone" required placeholder="e.g. 9988776655">
+                        </div>
+                        <div class="form-group">
+                            <label>Old Appliance Category *</label>
+                            <select id="exch-type" required>
+                                <option value="Pressure Cooker (Aluminum/Steel)">Pressure Cooker (Aluminum/Steel)</option>
+                                <option value="Gas Stove / Cooktop">Gas Stove / Cooktop</option>
+                                <option value="Mixer Grinder">Mixer Grinder</option>
+                                <option value="Induction Cooktop">Induction Cooktop</option>
+                                <option value="Non-Stick Cookware / Pan">Non-Stick Cookware / Pan</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Old Brand (Any)</label>
+                            <input type="text" id="exch-brand" placeholder="e.g. Prestige, Hawkins, Pigeon, Butterfly">
+                        </div>
+                        <div class="form-group">
+                            <label>Physical Condition</label>
+                            <select id="exch-condition">
+                                <option value="Scrap">Scrap / Heavy Dents / Non-working</option>
+                                <option value="Working">Working / Fair Condition</option>
+                                <option value="Good">Good Condition / Clean</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Approx Weight (kg)</label>
+                            <input type="number" id="exch-weight" step="0.1" value="1.5">
+                        </div>
+                        <button type="submit" class="btn-submit">Calculate & Issue Voucher</button>
+                    </form>
+                </div>
+
+                <div class="exchange-card">
+                    <h2><i class="fa-solid fa-ticket"></i> Issued Exchange Vouchers</h2>
+                    <div style="overflow-x:auto;">
+                        <table class="data-table" style="width:100%; text-align:left; border-collapse:collapse;">
+                            <thead>
+                                <tr style="border-bottom:1px solid var(--border-color); color:#475569; font-size:13px;">
+                                    <th style="padding:10px;">Voucher Code</th>
+                                    <th style="padding:10px;">Customer</th>
+                                    <th style="padding:10px;">Item Exchanged</th>
+                                    <th style="padding:10px;">Valuation</th>
+                                    <th style="padding:10px;">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="exchange-table-body">
+                                <tr><td colspan="5" style="text-align:center; padding:16px;">Loading exchange vouchers...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/exchange.js"></script>
+    <script>if (localStorage.getItem('theme') === 'dark') document.body.classList.add('dark-mode');</script>
+</body>
+</html>

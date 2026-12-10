@@ -1,0 +1,79 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    /* Official Prestige Retail Palette */
+    --bg-primary: #18181b;          /* Sleek Charcoal Sidebar */
+    --bg-main: #f8fafc;             /* Crisp Off-White Workspace */
+    --text-sidebar: #a1a1aa;        /* Muted Silver Sidebar Text */
+    --text-main: #0f172a;           /* Deep Slate Primary Text */
+    --text-muted: #64748b;          /* Subtle Gray Subtext */
+    --border-color: #e2e8f0;        /* Clean Hairline Borders */
+
+    /* Brand & Status Accents */
+    --accent-brand: #e31837;        /* Prestige Official Crimson Red */
+    --accent-brand-hover: #be123c;
+    --accent-blue: #e31837;         /* Remapped primary buttons to Prestige Red */
+    --accent-green: #10b981;        /* Emerald Success */
+    --accent-red: #ef4444;          /* Alert Red */
+    --accent-teal: #0d9488;         /* Secondary Teal */
+}
+/* Global Dark Mode Override */
+body.dark-mode {
+    --bg-main: #0f172a;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --border-color: #334155;
+    background-color: #0f172a;
+    color: #f8fafc;
+}
+
+body.dark-mode .top-header,
+body.dark-mode .pos-card,
+body.dark-mode .admin-card,
+body.dark-mode .card,
+body.dark-mode .stat-card,
+body.dark-mode .table-container,
+body.dark-mode .customer-lookup-result {
+    background-color: #1e293b !important;
+    border-color: #334155 !important;
+    color: #f8fafc !important;
+}
+
+body.dark-mode input,
+body.dark-mode select,
+body.dark-mode textarea {
+    background-color: #0f172a !important;
+    border-color: #475569 !important;
+    color: #f8fafc !important;
+}
+
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode strong,
+body.dark-mode label,
+body.dark-mode td {
+    color: #f8fafc !important;
+}
+
+body.dark-mode th {
+    background-color: #0f172a !important;
+    color: #94a3b8 !important;
+}
+
+body.dark-mode tr:hover {
+    background-color: rgba(255, 255, 255, 0.03) !important;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    -webkit-font-smoothing: antialiased;
+}

@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Prestige Xclusive</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <style>
+        .admin-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.6fr;
+            gap: 24px;
+        }
+        .admin-card {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+        .admin-card h2 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #0f172a;
+        }
+        .form-group {
+            margin-bottom: 14px;
+        }
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 6px;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 14px;
+            outline: none;
+        }
+        .form-group input:focus, .form-group select:focus {
+            border-color: var(--accent-brand);
+        }
+        .btn-primary {
+            width: 100%;
+            background: var(--accent-brand);
+            color: #ffffff;
+            border: none;
+            padding: 11px 16px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            margin-top: 6px;
+        }
+        .btn-primary:hover { background: var(--accent-brand-hover); }
+        .role-badge {
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        .role-admin { background: #fef2f2; color: #e31837; border: 1px solid #fecaca; }
+        .role-staff { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
+        .status-alert {
+            padding: 10px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            margin-bottom: 14px;
+            display: none;
+        }
+        @media (max-width: 900px) {
+            .admin-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="layout-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-logo-wrapper">
+                    <img src="assets/images/logo.png" alt="Prestige Xclusive Logo" class="brand-logo">
+                </div>
+                <div class="brand-text">
+                    <p>SHOWROOM TRACKER</p>
+                </div>
+            </div>
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item"><i class="fa-solid fa-table-cells-large"></i> Dashboard</a>
+                <a href="customers.html" class="nav-item"><i class="fa-solid fa-user-group"></i> Customer Profiles</a>
+                <a href="billing.html" class="nav-item"><i class="fa-solid fa-receipt"></i> Transactions & Billing</a>
+                <a href="warranty.html" class="nav-item"><i class="fa-solid fa-shield-halved"></i> Warranty Tracking</a>
+                <a href="exchange.html" class="nav-item"><i class="fa-solid fa-arrows-rotate"></i> Promotional Exchange</a>
+                <a href="service.html" class="nav-item"><i class="fa-solid fa-screwdriver-wrench"></i> Service Requests</a>
+                <a href="settings.html" class="nav-item"><i class="fa-solid fa-gear"></i> Settings</a>
+                <a href="admin.html" class="nav-item active"><i class="fa-solid fa-user-shield"></i> Admin</a>
+            </nav>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="dashboard-title">
+                    <h1>ADMINISTRATION & STAFF ACCESS</h1>
+                </div>
+                <div class="user-profile">
+                    <div class="avatar"><i class="fa-solid fa-user-tie"></i></div>
+                    <div class="user-meta">
+                        <span class="user-name" id="header-user-name">Admin</span>
+                        <a href="#" id="logout-btn" class="logout-link">Log out</a>
+                    </div>
+                </div>
+            </header>
+
+            <div class="admin-grid">
+                <!-- Left: Add New Staff Account -->
+                <div class="admin-card">
+                    <h2><i class="fa-solid fa-user-plus" style="color:var(--accent-brand);"></i> Provision Staff Account</h2>
+                    <div id="admin-alert" class="status-alert"></div>
+                    <form id="create-staff-form">
+                        <div class="form-group">
+                            <label>Username</label>
+                            <input type="text" id="staff-username" placeholder="e.g. moosapet_cashier" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" id="staff-email" placeholder="e.g. cashier@prestigexclusive.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Initial Password</label>
+                            <input type="password" id="staff-password" placeholder="Min 6 characters" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Access Role</label>
+                            <select id="staff-role">
+                                <option value="cashier">Cashier / Sales Staff</option>
+                                <option value="admin">Store Manager (Admin)</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn-primary">Create Employee Access</button>
+                    </form>
+                </div>
+
+                <!-- Right: Active Staff Roster & Quick Outlet Info -->
+                <div>
+                    <div class="admin-card">
+                        <h2><i class="fa-solid fa-users-gear" style="color:var(--accent-brand);"></i> Active Showroom Accounts</h2>
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Username</th>
+                                    <th>Email</th>
+                                    <th>Role</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="staff-table-body">
+                                <tr><td colspan="4" style="text-align:center; color:#64748b;">Loading staff accounts...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="admin-card">
+                        <h2><i class="fa-solid fa-store" style="color:var(--accent-brand);"></i> Active Branch Registration</h2>
+                        <div style="font-size:13.5px; color:#475569; line-height:1.7;">
+                            <p><strong>Outlet:</strong> <span id="adm-store-name">Prestige Xclusive - Moosapet</span></p>
+                            <p><strong>Branch Code:</strong> <span id="adm-branch-code">PX-HYD-01</span></p>
+                            <p><strong>GSTIN:</strong> <span id="adm-gstin">36AABCT1332L1Z1</span></p>
+                            <p><strong>Location:</strong> <span id="adm-address">Main Road, Moosapet, Hyderabad, Telangana 500018</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const token = localStorage.getItem('token');
+        if (!token) window.location.href = 'login.html';
+
+        const currentUser = JSON.parse(localStorage.getItem('user') || '{}');
+        if (currentUser.username) {
+            document.getElementById('header-user-name').innerText = `${currentUser.username} (${currentUser.role || 'admin'})`;
+        }
+
+        document.getElementById('logout-btn').addEventListener('click', (e) => {
+            e.preventDefault();
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            window.location.href = 'login.html';
+        });
+
+        function showAlert(msg, isSuccess) {
+            const box = document.getElementById('admin-alert');
+            box.innerText = msg;
+            box.style.display = 'block';
+            box.style.background = isSuccess ? '#f0fdf4' : '#fef2f2';
+            box.style.color = isSuccess ? '#15803d' : '#b91c1c';
+            box.style.border = isSuccess ? '1px solid #bbf7d0' : '1px solid #fecaca';
+        }
+
+        // Load Staff List (tries /api/settings/users or falls back to logged-in user)
+        async function loadAdminData() {
+            const tbody = document.getElementById('staff-table-body');
+            try {
+                const res = await fetch('/api/settings', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await res.json();
+                if (data.success && data.settings) {
+                    document.getElementById('adm-store-name').innerText = data.settings.store_name;
+                    document.getElementById('adm-branch-code').innerText = data.settings.branch_code;
+                    document.getElementById('adm-gstin').innerText = data.settings.gstin;
+                    document.getElementById('adm-address').innerText = data.settings.store_address;
+                }
+                if (data.users && data.users.length > 0) {
+                    tbody.innerHTML = data.users.map(u => `
+                        <tr>
+                            <td><strong>${u.username}</strong></td>
+                            <td>${u.email}</td>
+                            <td><span class="role-badge ${u.role === 'admin' ? 'role-admin' : 'role-staff'}">${u.role}</span></td>
+                            <td style="color:#16a34a; font-weight:600; font-size:12.5px;">● Active</td>
+                        </tr>
+                    `).join('');
+                    return;
+                }
+            } catch (e) { console.log(e); }
+
+            // Fallback display of current session user if /api/settings doesn't return users array
+            tbody.innerHTML = `
+                <tr>
+                    <td><strong>${currentUser.username || 'admin'}</strong></td>
+                    <td>${currentUser.email || 'admin@prestigexclusive.com'}</td>
+                    <td><span class="role-badge role-admin">${currentUser.role || 'admin'}</span></td>
+                    <td style="color:#16a34a; font-weight:600; font-size:12.5px;">● Active</td>
+                </tr>
+            `;
+        }
+
+        // Provision new staff via existing /api/auth/register endpoint
+        document.getElementById('create-staff-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            try {
+                const res = await fetch('/api/auth/register', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({
+                        username: document.getElementById('staff-username').value.trim(),
+                        email: document.getElementById('staff-email').value.trim(),
+                        password: document.getElementById('staff-password').value,
+                        role: document.getElementById('staff-role').value
+                    })
+                });
+                const data = await res.json();
+                if (res.ok && data.success) {
+                    showAlert('New staff account created successfully!', true);
+                    document.getElementById('create-staff-form').reset();
+                    loadAdminData();
+                } else {
+                    showAlert(data.message || 'Failed to create user.', false);
+                }
+            } catch (err) {
+                showAlert('Server connection error.', false);
+            }
+        });
+
+        loadAdminData();
+    </script>
+    <script>if (localStorage.getItem('theme') === 'dark') document.body.classList.add('dark-mode');</script>
+</body>
+</html>

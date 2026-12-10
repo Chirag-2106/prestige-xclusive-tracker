@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Sign In - Prestige Xclusive Showroom</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/base.css">
+    <style>
+        body {
+            min-height: 100vh;
+            display: flex;
+            background-color: #f1f5f9;
+        }
+        .login-wrapper {
+            display: flex;
+            width: 100%;
+            min-height: 100vh;
+        }
+        /* Left Brand Showcase Panel */
+        .brand-panel {
+            flex: 1.1;
+            background: linear-gradient(135deg, #18181b 0%, #27272a 100%);
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 48px;
+            position: relative;
+            overflow: hidden;
+        }
+        .brand-panel::after {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, rgba(227, 24, 55, 0.25) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .logo-badge {
+            width: 185px;
+            height: 54px;
+            overflow: hidden;
+            border-radius: 6px;
+            background-color: #e31837;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 14px rgba(227, 24, 55, 0.35);
+        }
+        .logo-badge img {
+            width: 105%;
+            height: 125%;
+            object-fit: cover;
+        }
+        .hero-copy h1 {
+            font-size: 34px;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 14px;
+            letter-spacing: -0.5px;
+        }
+        .hero-copy p {
+            color: #a1a1aa;
+            font-size: 15px;
+            line-height: 1.6;
+            max-width: 440px;
+        }
+        .feature-pills {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 24px;
+        }
+        .pill {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 12.5px;
+            color: #e4e4e7;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .pill i { color: #e31837; }
+
+        /* Right Form Panel */
+        .form-panel {
+            flex: 1;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+        }
+        .auth-box {
+            width: 100%;
+            max-width: 390px;
+        }
+        .auth-box h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 6px;
+        }
+        .auth-box .subtitle {
+            font-size: 14px;
+            color: #64748b;
+            margin-bottom: 24px;
+        }
+        .msg-banner {
+            padding: 10px 14px;
+            border-radius: 6px;
+            font-size: 13px;
+            margin-bottom: 16px;
+            display: none;
+        }
+        .msg-error { background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; }
+        .msg-success { background: #f0fdf4; border: 1px solid #bbf7d0; color: #15803d; }
+        .form-group {
+            margin-bottom: 16px;
+        }
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 6px;
+        }
+        .input-wrapper {
+            position: relative;
+        }
+        .input-wrapper i {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+            font-size: 14px;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 11px 14px 11px 40px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #0f172a;
+            outline: none;
+            background: #fff;
+        }
+        .form-group input:focus, .form-group select:focus {
+            border-color: #e31837;
+            box-shadow: 0 0 0 3px rgba(227, 24, 55, 0.12);
+        }
+        .btn-login {
+            width: 100%;
+            padding: 12px;
+            background-color: #e31837;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            font-size: 14.5px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 6px;
+        }
+        .btn-login:hover { background-color: #be123c; }
+        .footer-link {
+            text-align: center;
+            margin-top: 22px;
+            font-size: 13.5px;
+            color: #64748b;
+        }
+        .footer-link a {
+            color: #e31837;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .footer-link a:hover { text-decoration: underline; }
+        @media (max-width: 850px) {
+            .brand-panel { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-wrapper">
+        <!-- Left Showroom Info -->
+        <div class="brand-panel">
+            <div class="logo-badge">
+                <img src="assets/images/logo.png" alt="Prestige Xclusive">
+            </div>
+
+            <div class="hero-copy">
+                <h1>Showroom Retail &<br>After-Sales Portal</h1>
+                <p>Unified point-of-sale billing, serialized warranty tracking, exchange mela valuations, and workshop service management for Prestige Xclusive outlets.</p>
+                <div class="feature-pills">
+                    <span class="pill"><i class="fa-solid fa-receipt"></i> Smart POS</span>
+                    <span class="pill"><i class="fa-solid fa-shield-halved"></i> Digital Warranties</span>
+                    <span class="pill"><i class="fa-solid fa-arrows-rotate"></i> Exchange Mela</span>
+                </div>
+            </div>
+
+            <div style="font-size: 12.5px; color: #71717a;">
+                Moosapet Flagship Outlet &bull; Hyderabad, Telangana
+            </div>
+        </div>
+
+        <!-- Right Auth Panel -->
+        <div class="form-panel">
+            <div class="auth-box">
+                <h2 id="auth-title">Staff Sign In</h2>
+                <p class="subtitle" id="auth-subtitle">Enter your showroom credentials to sign in</p>
+
+                <div id="status-msg" class="msg-banner"></div>
+
+                <!-- SIGN IN FORM -->
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="username">Username or Email</label>
+                        <div class="input-wrapper">
+                            <i class="fa-regular fa-user"></i>
+                            <input type="text" id="username" placeholder="e.g. abc@gmail.com" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-lock"></i>
+                            <input type="password" id="password" placeholder="••••••••" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="login-btn" class="btn-login">Sign In</button>
+                </form>
+
+                <!-- REGISTER FORM (Hidden by default) -->
+                <form id="register-form" style="display:none;">
+                    <div class="form-group">
+                        <label for="reg-username">Staff Username</label>
+                        <div class="input-wrapper">
+                            <i class="fa-regular fa-user"></i>
+                            <input type="text" id="reg-username" placeholder="e.g. rahul_staff" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reg-email">Work Email</label>
+                        <div class="input-wrapper">
+                            <i class="fa-regular fa-envelope"></i>
+                            <input type="email" id="reg-email" placeholder="e.g. rahul@prestige.com" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reg-password">Password</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-lock"></i>
+                            <input type="password" id="reg-password" placeholder="Create password" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reg-role">Role</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-id-badge"></i>
+                            <select id="reg-role">
+                                <option value="cashier">Showroom Cashier / Staff</option>
+                                <option value="admin">Store Manager (Admin)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="reg-btn" class="btn-login">Create Staff Account</button>
+                </form>
+
+                <div class="footer-link" id="toggle-container">
+                    Need a new staff account? <a id="toggle-auth">Register here</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const loginForm = document.getElementById('login-form');
+        const regForm = document.getElementById('register-form');
+        const statusMsg = document.getElementById('status-msg');
+        let isRegister = false;
+
+        function showBanner(text, type) {
+            statusMsg.innerText = text;
+            statusMsg.className = `msg-banner ${type === 'success' ? 'msg-success' : 'msg-error'}`;
+            statusMsg.style.display = 'block';
+        }
+
+        // Toggle between Sign In and Register
+        document.getElementById('toggle-container').addEventListener('click', (e) => {
+            if (e.target.id !== 'toggle-auth') return;
+            isRegister = !isRegister;
+            statusMsg.style.display = 'none';
+
+            if (isRegister) {
+                loginForm.style.display = 'none';
+                regForm.style.display = 'block';
+                document.getElementById('auth-title').innerText = 'Create Staff Account';
+                document.getElementById('auth-subtitle').innerText = 'Register a new showroom employee profile';
+                document.getElementById('toggle-container').innerHTML = 'Already have an account? <a id="toggle-auth">Sign In</a>';
+            } else {
+                regForm.style.display = 'none';
+                loginForm.style.display = 'block';
+                document.getElementById('auth-title').innerText = 'Staff Sign In';
+                document.getElementById('auth-subtitle').innerText = 'Enter your showroom credentials to sign in';
+                document.getElementById('toggle-container').innerHTML = 'Need a new staff account? <a id="toggle-auth">Register here</a>';
+            }
+        });
+
+        // Handle Sign In (Matches authController.js `emailOrUsername`)
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('login-btn');
+            const emailOrUsername = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value;
+
+            statusMsg.style.display = 'none';
+            btn.disabled = true;
+            btn.innerText = 'Signing in...';
+
+            try {
+                const res = await fetch('/api/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ emailOrUsername, password })
+                });
+                const data = await res.json();
+
+                if (res.ok && data.success) {
+                    localStorage.setItem('token', data.token);
+                    localStorage.setItem('user', JSON.stringify(data.user));
+                    window.location.href = 'index.html';
+                } else {
+                    showBanner(data.message || 'Invalid credentials.', 'error');
+                }
+            } catch (err) {
+                showBanner('Server connection error. Make sure Node.js is running.', 'error');
+            } finally {
+                btn.disabled = false;
+                btn.innerText = 'Sign In';
+            }
+        });
+
+        // Handle Register (Matches authController.js `username, email, password, role`)
+        regForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('reg-btn');
+            statusMsg.style.display = 'none';
+            btn.disabled = true;
+            btn.innerText = 'Creating account...';
+
+            try {
+                const res = await fetch('/api/auth/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        username: document.getElementById('reg-username').value.trim(),
+                        email: document.getElementById('reg-email').value.trim(),
+                        password: document.getElementById('reg-password').value,
+                        role: document.getElementById('reg-role').value
+                    })
+                });
+                const data = await res.json();
+
+                if (res.ok && data.success) {
+                    showBanner('Account created! You can now sign in.', 'success');
+                    regForm.reset();
+                    document.getElementById('toggle-auth').click();
+                } else {
+                    showBanner(data.message || 'Registration failed.', 'error');
+                }
+            } catch (err) {
+                showBanner('Server connection error.', 'error');
+            } finally {
+                btn.disabled = false;
+                btn.innerText = 'Create Staff Account';
+            }
+        });
+    </script>
+</body>
+</html>

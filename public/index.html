@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prestige Xclusive Showroom Tracker</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <div class="layout-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <!-- New Official Logo Header -->
+        <div class="brand">
+    <div class="brand-logo-wrapper">
+        <img src="assets/images/logo.png" alt="Prestige Xclusive Logo" class="brand-logo">
+    </div>
+    <div class="brand-text">
+        <p>SHOWROOM TRACKER</p>
+    </div>
+</div>
+
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item active"><i class="fa-solid fa-table-cells-large"></i> Dashboard</a>
+                <a href="customers.html" class="nav-item"><i class="fa-solid fa-user-group"></i> Customer Profiles</a>
+                <a href="billing.html" class="nav-item"><i class="fa-solid fa-receipt"></i> Transactions & Billing</a>
+                <a href="warranty.html" class="nav-item"><i class="fa-solid fa-shield-halved"></i> Warranty Tracking</a>
+                <a href="exchange.html" class="nav-item"><i class="fa-solid fa-arrows-rotate"></i> Promotional Exchange</a>
+                <a href="service.html" class="nav-item"><i class="fa-solid fa-screwdriver-wrench"></i> Service Requests</a>
+                <a href="settings.html" class="nav-item"><i class="fa-solid fa-gear"></i> Settings</a>
+                <a href="admin.html" class="nav-item"><i class="fa-solid fa-user-shield"></i> Admin</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-header">
+                <div class="dashboard-title">
+                    <h1>DASHBOARD OVERVIEW - <span id="current-date">TODAY</span></h1>
+                </div>
+                <div class="user-profile">
+                    <div class="avatar"><i class="fa-solid fa-user-tie"></i></div>
+                    <div class="user-meta">
+                        <span class="user-name">Admin User</span>
+                        <a href="login.html" class="logout-link">Log out <i class="fa-solid fa-arrow-right-from-bracket"></i></a>
+                    </div>
+                </div>
+            </header>
+
+            <!-- KPI Metric Cards -->
+            <section class="kpi-grid">
+                <div class="kpi-card border-blue">
+                    <h3>TOTAL XCLUSIVE CUSTOMERS</h3>
+                    <p class="kpi-value" id="total-customers">0</p>
+                    <span class="kpi-subtext text-blue">(+7% this month) • Registered for loyalty</span>
+                </div>
+                <div class="kpi-card border-green">
+                    <h3>ACTIVE PREMIUM WARRANTIES</h3>
+                    <p class="kpi-value" id="active-warranties">0</p>
+                    <span class="kpi-subtext text-green">(Hob, Hood, OTG, etc.)</span>
+                </div>
+                <div class="kpi-card border-red">
+                    <h3>WARRANTIES EXPIRING SOON:</h3>
+                    <p class="kpi-value text-danger" id="expiring-warranties">0</p>
+                    <span class="kpi-subtext text-danger">(Action required - Service offer)</span>
+                </div>
+                <div class="kpi-card border-teal">
+                    <h3>ACTIVE EXCHANGE ENTRIES</h3>
+                    <p class="kpi-value" id="active-exchanges">0</p>
+                    <span class="kpi-subtext text-teal">(Processed exchange scheme)</span>
+                </div>
+            </section>
+
+            <!-- Dashboard Details Grid -->
+            <div class="content-split-grid">
+                <!-- Recent Activity Feed -->
+                <section class="card alert-section">
+                    <h2>RECENT ACTIVITY & ALERTS</h2>
+                    <ul class="activity-feed" id="activity-feed">
+                        <!-- Loaded dynamically via js/dashboard.js -->
+                        <li class="activity-item info">
+                            <i class="fa-solid fa-spinner fa-spin feed-icon"></i>
+                            <div>
+                                <p>Loading live activity feed from database...</p>
+                            </div>
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- Quick Action Buttons -->
+                <section class="card quick-actions-section">
+                    <h2>QUICK ACTIONS</h2>
+                    <div class="action-btn-group">
+                        <a href="customers.html" class="action-btn">
+                            <i class="fa-solid fa-user-plus"></i> Register New Kitchen Customer
+                        </a>
+                        <a href="billing.html" class="action-btn">
+                            <i class="fa-solid fa-receipt"></i> Log Appliance Sale / Bill
+                        </a>
+                        <a href="warranty.html" class="action-btn">
+                            <i class="fa-solid fa-circle-check"></i> Check Appliance Serial Number Status
+                        </a>
+                        <a href="service.html" class="action-btn">
+                            <i class="fa-solid fa-wrench"></i> Log Hob/Hood Service Request
+                        </a>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Date Formatter Script -->
+    <script>
+        const options = { month: 'short', day: 'numeric', year: 'numeric' };
+        document.getElementById('current-date').innerText = new Date().toLocaleDateString('en-US', options).toUpperCase();
+    </script>
+
+    <!-- Connects to Express API to load MySQL Data -->
+    <script src="js/dashboard.js"></script>
+
+    <script>if (localStorage.getItem('theme') === 'dark') document.body.classList.add('dark-mode');</script>
+</body>
+</html>
