@@ -1,5 +1,6 @@
 const express = require('express');
 const cors = require('cors');
+const path = require('path');
 require('dotenv').config();
 require('./config/db');
 
@@ -11,7 +12,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 // --- 2. Serve Static Assets (HTML, CSS, JS, Images) ---
-app.use(express.static('public')); // <--- PUT IT HERE
+app.use(express.static(path.join(__dirname, 'public')));
 
 // --- 3. API Routes (mounted after static files) ---
 app.use('/api/dashboard', require('./routes/dashboardRoutes'));
@@ -23,21 +24,25 @@ app.use('/api/service', require('./routes/serviceRoutes'));
 app.use('/api/exchange', require('./routes/exchangeRoutes'));
 app.use('/api/settings', require('./routes/settingsRoutes'));
 
-// --- 4. Server Listener ---
-const PORT = process.env.PORT || 5050;
+// --- 4. Server Listener (Local Development Only) ---
+if (require.main === module) {
+    const PORT = process.env.PORT || 5050;
 
-const server = app.listen(PORT, () => {
-    console.log(`Server running at http://localhost:${PORT}`);
-});
+    const server = app.listen(PORT, () => {
+        console.log(`Server running at http://localhost:${PORT}`);
+    });
 
-server.on('error', (err) => {
-    if (err.code === 'EADDRINUSE') {
-        const fallbackPort = 5055;
-        console.warn(`Port ${PORT} is busy, switching to http://localhost:${fallbackPort}`);
-        app.listen(fallbackPort, () => {
-            console.log(`Server running at http://localhost:${fallbackPort}`);
-        });
-    } else {
-        console.error('Server error:', err);
-    }
-});
+    server.on('error', (err) => {
+        if (err.code === 'EADDRINUSE') {
+            const fallbackPort = 5055;
+            console.warn(`Port ${PORT} is busy, switching to http://localhost:${fallbackPort}`);
+            app.listen(fallbackPort, () => {
+                console.log(`Server running at http://localhost:${fallbackPort}`);
+            });
+        } else {
+            console.error('Server error:', err);
+        }
+    });
+}
+
+module.exports = app;
